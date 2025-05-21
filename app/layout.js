@@ -20,7 +20,7 @@ export default function RootLayout({ children }) {
         {/* Main content */}
         <main className="min-h-screen">{children}</main>
         {/* Footer */}
-        <footer className="bg-black/85 text-white py-12">
+        <footer className="bg-black/85 text-white py-10">
           <div className="container mx-auto px-4 text-center">
             <p>&copy;Hx1</p>
           </div>
