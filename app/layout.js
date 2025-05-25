@@ -2,6 +2,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/header";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Toaster } from "sonner";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -19,8 +20,9 @@ export default function RootLayout({ children }) {
         <Header />
         {/* Main content */}
         <main className="min-h-screen">{children}</main>
+         <Toaster richColors />
         {/* Footer */}
-        <footer className="bg-black/85 text-white py-10">
+        <footer className="bg-black/100 text-white py-12">
           <div className="container mx-auto px-4 text-center">
             <p>&copy;Hx1</p>
           </div>
