@@ -66,7 +66,6 @@ const AccountChart = ({ transactions }) => {
   }, [filteredData]);
 
   return (
-    <div>
       <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-7">
         <CardTitle className="text-base font-normal">
@@ -157,7 +156,7 @@ const AccountChart = ({ transactions }) => {
         </div>
       </CardContent>
     </Card>
-    </div>
+    
   );
 };
 
