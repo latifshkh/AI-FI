@@ -1,7 +1,13 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { endOfDay, format, startOfDay, subDays } from "date-fns";
 import React, { useMemo, useState } from "react";
 import {
@@ -50,7 +56,7 @@ const AccountChart = ({ transactions }) => {
       return acc;
     }, {});
 
-      return Object.values(grouped).sort(
+    return Object.values(grouped).sort(
       (a, b) => new Date(a.date) - new Date(b.date)
     );
   }, [transactions, dateRange]);
@@ -66,7 +72,7 @@ const AccountChart = ({ transactions }) => {
   }, [filteredData]);
 
   return (
-      <Card>
+    <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-7">
         <CardTitle className="text-base font-normal">
           Transaction Overview
@@ -134,8 +140,9 @@ const AccountChart = ({ transactions }) => {
                 formatter={(value) => [`$${value}`, undefined]}
                 contentStyle={{
                   backgroundColor: "hsl(var(--popover))",
-                  border: "1px solid hsl(var(--border))",
+                  border: "1px solid",
                   borderRadius: "var(--radius)",
+                  backgroundColor: "white",
                 }}
               />
               <Legend />
@@ -156,7 +163,6 @@ const AccountChart = ({ transactions }) => {
         </div>
       </CardContent>
     </Card>
-    
   );
 };
 
