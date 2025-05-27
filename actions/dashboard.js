@@ -12,7 +12,7 @@ const serializeTransaction = (obj) => {
   if (obj.amount) {
     serialized.amount = obj.amount.toNumber();
   }
- return serialized;
+  return serialized;
 };
 
 export async function createAccount(data) {
@@ -56,7 +56,6 @@ export async function createAccount(data) {
       },
     });
 
-
     const serializedAccount = serializeTransaction(account);
 
     revalidatePath("/dashboard");
@@ -97,4 +96,25 @@ export async function getUserAccounts() {
   } catch (error) {
     console.error(error.message);
   }
+}
+
+export async function getDashboardData() {
+  const { userId } = await auth();
+  if (!userId) throw new Error("Unauthorized");
+
+  const user = await db.user.findUnique({
+    where: { clerkUserId: userId },
+  });
+
+  if (!user) {
+    throw new Error("User not found");
+  }
+
+  // Get all user transactions
+  const transactions = await db.transaction.findMany({
+    where: { userId: user.id },
+    orderBy: { date: "desc" },
+  });
+
+  return transactions.map(serializeTransaction);
 }
